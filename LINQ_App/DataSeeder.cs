@@ -65,9 +65,10 @@ namespace LINQ
                 new Order { Id = 5, OrderDate = new DateTime(2026, 3, 15), CustomerId = 5, TotalAmount = 17494, Status = "Skickad" },
                 new Order { Id = 6, OrderDate = new DateTime(2026, 2, 20), CustomerId = 1, TotalAmount = 899, Status = "Levererad" },
                 new Order { Id = 7, OrderDate = new DateTime(2026, 2, 25), CustomerId = 3, TotalAmount = 2546, Status = "Levererad" },
-                new Order { Id = 8, OrderDate = new DateTime(2026, 3, 18), CustomerId = 2, TotalAmount = 3496, Status = "Skickad" },
-                new Order { Id = 9, OrderDate = new DateTime(2026, 3, 20), CustomerId = 4, TotalAmount = 11896, Status = "Behandlas" },
-                new Order { Id = 10, OrderDate = new DateTime(2026, 3, 22), CustomerId = 5, TotalAmount = 1299, Status = "Behandlas" }
+                new Order { Id = 8, OrderDate = new DateTime(2026, 5, 18), CustomerId = 2, TotalAmount = 3496, Status = "Skickad" },
+                new Order { Id = 9, OrderDate = new DateTime(2026, 5, 20), CustomerId = 4, TotalAmount = 11896, Status = "Behandlas" },
+                new Order { Id = 10, OrderDate = new DateTime(2026, 5, 22), CustomerId = 5, TotalAmount = 1299, Status = "Behandlas" }
+                
             );
 
             context.OrderDetails.AddRange(

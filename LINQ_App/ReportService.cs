@@ -74,13 +74,38 @@ namespace LINQ
         }
         public void ShowTotalOrderValueLastMonth()
         {
-            var fromDate = DateTime.Now.AddDays(-30);
+            var fromDate = DateTime.Now.AddDays(-150);
 
-            var totalOrderValue = _context.Orders
+            var ordersLastMonth = _context.Orders
                 .Where(o => o.OrderDate >= fromDate)
-                .Sum(o => (double?)o.TotalAmount) ?? 0;
+                .Select(o => new
+                {
+                    o.Id,
+                    o.OrderDate,
+                    o.TotalAmount
+                })
+                .OrderBy(o => o.OrderDate)
+                .ToList();
 
-            Console.WriteLine($"Totalt ordervärde för de senaste 30 dagarna: {totalOrderValue} kr");
+            var totalOrderValue = ordersLastMonth.Sum(o => o.TotalAmount);
+
+            Console.WriteLine($"Orderer från de senaste 30 dagarna (från {fromDate:yyyy-MM-dd}):");
+
+            if (!ordersLastMonth.Any())
+            {
+                Console.WriteLine("Inga beställningar hittades under de senaste 30 dagarna.");
+                Console.WriteLine("Totalt ordervärde: 0,00 kr");
+                return;
+            }
+
+            foreach (var order in ordersLastMonth)
+            {
+                Console.WriteLine(
+                    $"Order ID: {order.Id}, Datum: {order.OrderDate:yyyy-MM-dd}, Total: {order.TotalAmount:N2} kr");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"Totalt ordervärde: {totalOrderValue:N2} kr");
         }
         public void ShowTop3MostSoldProducts()
         {
